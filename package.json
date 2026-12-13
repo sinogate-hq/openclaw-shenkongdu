@@ -21,10 +21,10 @@
   "homepage": "https://shenkongdu.com/docs/use-cases/openclaw",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sinogate-admin/openclaw-shenkongdu.git"
+    "url": "https://github.com/sinogate-hq/openclaw-shenkongdu.git"
   },
   "bugs": {
-    "url": "https://github.com/sinogate-admin/openclaw-shenkongdu/issues"
+    "url": "https://github.com/sinogate-hq/openclaw-shenkongdu/issues"
   },
   "license": "MIT",
   "author": "深空渡 Shenkongdu <support@shenkongdu.com>",
