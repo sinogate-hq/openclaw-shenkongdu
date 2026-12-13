@@ -29,7 +29,6 @@ export const STATIC_CHAT_MODELS: OpenClawModelEntry[] = [
     input: ["text", "image"],
     contextWindow: 1_000_000,
     maxTokens: 384_000,
-    cost: { input: 0.18, output: 0.72, cacheRead: 0.0036, cacheWrite: 0 },
   },
   {
     id: "deepseek-v4-1-flash-economy-261017",
@@ -38,7 +37,6 @@ export const STATIC_CHAT_MODELS: OpenClawModelEntry[] = [
     input: ["text", "image"],
     contextWindow: 1_000_000,
     maxTokens: 384_000,
-    cost: { input: 0.144, output: 0.576, cacheRead: 0.00288, cacheWrite: 0 },
   },
   {
     id: "deepseek-v4-pro-ga-260813",
@@ -47,7 +45,6 @@ export const STATIC_CHAT_MODELS: OpenClawModelEntry[] = [
     input: ["text"],
     contextWindow: 1_000_000,
     maxTokens: 384_000,
-    cost: { input: 0.92, output: 2.77, cacheRead: 0.031, cacheWrite: 0 },
   },
   {
     id: "qwen4-max",

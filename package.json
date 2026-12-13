@@ -1,6 +1,6 @@
 {
   "name": "@sinogate/openclaw-shenkongdu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "深空渡（Shenkongdu）OpenClaw 官方多模态插件 — 一把 Key 接入 DeepSeek V4.1、Qwen4、GLM-5.4、Kimi、MiniMax 对话模型，以及即梦 Seedream 5.5 生图与 Seedance 2.0 / 通义万相 Wan 3.0 生视频。",
   "keywords": [
     "openclaw",
