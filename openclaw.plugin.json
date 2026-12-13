@@ -1,0 +1,164 @@
+{
+  "id": "shenkongdu",
+  "name": "深空渡 Shenkongdu",
+  "description": "一把 API Key 接入国产旗舰对话模型（DeepSeek V4.1、Qwen4、GLM-5.4、Kimi、MiniMax）、生图（Seedream 5.5、Qwen-Image 3.0）与生视频（Seedance 2.0、Wan 3.0），支持人民币支付宝/微信充值与开票。",
+  "categories": ["models"],
+  "activation": {
+    "onStartup": false
+  },
+  "providers": ["shenkongdu"],
+  "providerNames": {
+    "shenkongdu": "深空渡 Shenkongdu"
+  },
+  "contracts": {
+    "imageGenerationProviders": ["shenkongdu"],
+    "videoGenerationProviders": ["shenkongdu"]
+  },
+  "providerEndpoints": [
+    {
+      "endpointClass": "openai-compatible",
+      "hosts": ["api.shenkongdu.com"]
+    }
+  ],
+  "modelCatalog": {
+    "modelsDev": {
+      "shenkongdu": "shenkongdu"
+    },
+    "providers": {
+      "shenkongdu": {
+        "baseUrl": "https://api.shenkongdu.com/v1",
+        "api": "openai-completions",
+        "defaultModel": "deepseek-v4-1-flash-261017",
+        "models": [
+          {
+            "id": "deepseek-v4-1-flash-261017",
+            "name": "DeepSeek-V4.1-Flash",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": { "input": 0.18, "output": 0.72, "cacheRead": 0.0036, "cacheWrite": 0 }
+          },
+          {
+            "id": "deepseek-v4-1-flash-economy-261017",
+            "name": "DeepSeek-V4.1-Flash Economy",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": { "input": 0.144, "output": 0.576, "cacheRead": 0.00288, "cacheWrite": 0 }
+          },
+          {
+            "id": "deepseek-v4-pro-ga-260813",
+            "name": "DeepSeek-V4-Pro",
+            "reasoning": true,
+            "input": ["text"],
+            "contextWindow": 1000000,
+            "maxTokens": 384000,
+            "cost": { "input": 0.92, "output": 2.77, "cacheRead": 0.031, "cacheWrite": 0 }
+          },
+          {
+            "id": "qwen4-max",
+            "name": "Qwen4-Max",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3.8-max",
+            "name": "Qwen3.8-Max",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "qwen3.6-flash",
+            "name": "Qwen3.6-Flash",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "glm-5.4",
+            "name": "GLM-5.4",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 200000,
+            "maxTokens": 65536
+          },
+          {
+            "id": "kimi-k3.1-pro",
+            "name": "Kimi-K3.1-Pro",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 262144,
+            "maxTokens": 65536
+          },
+          {
+            "id": "MiniMax-M3",
+            "name": "MiniMax-M3",
+            "reasoning": true,
+            "input": ["text"],
+            "contextWindow": 204800,
+            "maxTokens": 65536
+          }
+        ]
+      }
+    },
+    "discovery": {
+      "shenkongdu": "refreshable"
+    }
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "shenkongdu",
+        "envVars": ["SHENKONGDU_API_KEY"]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "shenkongdu",
+      "method": "api-key",
+      "choiceId": "shenkongdu-api-key",
+      "appGuidedSecret": true,
+      "choiceLabel": "深空渡 API Key",
+      "groupId": "shenkongdu",
+      "groupLabel": "深空渡 Shenkongdu",
+      "groupHint": "一把 Key 调齐 DeepSeek、Qwen、GLM、Kimi、Seedream 生图与 Seedance 生视频",
+      "optionKey": "shenkongduApiKey",
+      "cliFlag": "--shenkongdu-api-key",
+      "cliOption": "--shenkongdu-api-key <key>",
+      "cliDescription": "深空渡 API Key（https://shenkongdu.com/app/keys）"
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "深空渡 API Key（留空则自动读取 SHENKONGDU_API_KEY 或 models.providers.shenkongdu.apiKey）。"
+      },
+      "baseUrl": {
+        "type": "string",
+        "description": "可选自定义网关地址（默认 https://api.shenkongdu.com/v1）。"
+      }
+    }
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "深空渡 API Key",
+      "help": "前往 https://shenkongdu.com/app/keys 创建密钥，留空则读取环境变量 SHENKONGDU_API_KEY。",
+      "sensitive": true
+    },
+    "baseUrl": {
+      "label": "网关地址 Base URL",
+      "help": "默认为 https://api.shenkongdu.com/v1。"
+    }
+  }
+}
